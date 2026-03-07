@@ -5,16 +5,18 @@ describe('Preenchendo formulário em demoqa', () => {
     let userData;
 
     beforeEach(() => {
+        //Before Each para gerar a massa de dados antes de cada teste
         const sex = faker.person.sexType();
         const firstName = faker.person.firstName(sex);
         const lastName = faker.person.lastName();
-
+        // Usando um objeto para alocar os dados
         userData = {
             firstName,
             lastName,
             email: faker.internet.email({ firstName, lastName }),
             sex,
             number: faker.string.numeric(10),
+            date: '27 Oct 2005',
             subject: ['Maths', 'English', 'Computer Science'],
             hobbies: ['Sports', 'Reading', 'Music'],
             currentAddress: faker.location.streetAddress(),
@@ -31,6 +33,7 @@ describe('Preenchendo formulário em demoqa', () => {
         FormsPage.fillEmail(userData.email);
         FormsPage.clickbyGenre(userData.sex);
         FormsPage.fillMobileNumber(userData.number);
+        FormsPage.setDateOfBirth(userData.date)
         FormsPage.fillSubjects(userData.subject);
         FormsPage.clickHobbies(userData.hobbies);
         FormsPage.uploadPicture('cypress/fixtures/images.jpeg');
@@ -46,6 +49,7 @@ describe('Preenchendo formulário em demoqa', () => {
         FormsPage.fillEmail(userData.email);
         FormsPage.clickbyGenre(userData.sex);
         FormsPage.fillMobileNumber(userData.number);
+        //FormsPage.setDateOfBirth(userData.date)
         FormsPage.fillSubjects(userData.subject);
         FormsPage.clickHobbies(userData.hobbies);
         FormsPage.uploadPicture('cypress/fixtures/images.jpeg');
